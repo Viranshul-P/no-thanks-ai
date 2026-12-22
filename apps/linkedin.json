@@ -1,0 +1,14 @@
+{
+  "name": "LinkedIn",
+  "about": "Use of your profile and posts to train AI.",
+  "found_by": [
+    "web"
+  ],
+  "steps": [
+    "On LinkedIn, open your settings.",
+    "Find \"Data for Generative AI Improvement\" and turn it off."
+  ],
+  "limits": "This stops training on your data from now on. AI features on the site stay on.",
+  "source": "https://www.linkedin.com/help/linkedin/answer/a5538339",
+  "checked": "2026-12-22"
+}
