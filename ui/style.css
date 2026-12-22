@@ -27,7 +27,7 @@ header { display: flex; gap: 28px; align-items: center; margin-bottom: 36px; }
 #lead { margin-top: 10px; color: var(--soft); }
 .text { background: none; border: 0; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; }
 #undo { margin-top: 6px; }
-#remind { display: block; margin-top: 8px; }
+#remind:not([hidden]) { display: block; margin-top: 8px; }
 #remind input { width: 17px; height: 17px; margin: 0 7px 0 0; vertical-align: -3px; accent-color: #1b3a5c; }
 #practice { background: var(--lamp); color: #14293d; padding: 8px 14px; margin-bottom: 20px; max-width: none; }
 #problems p { color: var(--warn); font-weight: 600; margin-bottom: 12px; overflow-wrap: anywhere; }
