@@ -42,14 +42,15 @@ impl Data {
 
 #[tauri::command(async)]
 fn list(data: tauri::State<Data>) -> Value {
-    json!({ "apps": scan(&data.engine, &data.apps) })
+    json!({ "practice": data.engine.sandbox.is_some(), "apps": scan(&data.engine, &data.apps) })
 }
 
 /// Turns switches off, or undoes that. Returns what went wrong, in plain words.
 #[tauri::command(async)]
 fn change(ids: Vec<String>, off: bool, data: tauri::State<Data>) -> Vec<String> {
     let mut problems = vec![];
-    let (admin, own): (Vec<_>, Vec<_>) = data.pick(&ids).into_iter().partition(|(_, s)| s.needs_admin());
+    let (admin, own): (Vec<_>, Vec<_>) =
+        data.pick(&ids).into_iter().partition(|(_, s)| s.needs_admin() && data.engine.sandbox.is_none());
     for (a, s) in own {
         if let Err(e) = data.apply(a, s, off) {
             problems.push(format!("{}: {e}", a.name));
@@ -121,13 +122,18 @@ fn shell(verb: &str, file: &OsStr, args: &str) -> Result<(), String> {
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    let data = Data { apps: apps::load(), engine: Engine::default() };
+    let mut data = Data { apps: apps::load(), engine: Engine::default() };
     match args.first().map(String::as_str) {
         // Started with administrator rights by `change`.
         Some(mode @ ("--off" | "--undo")) => {
             let failed =
                 data.pick(&args[1..]).into_iter().filter(|(a, s)| data.apply(a, s, mode == "--off").is_err()).count();
             std::process::exit(failed as i32);
+        }
+        // For contributors: everything works, but only on copies of the settings.
+        Some("--practice") => {
+            data.engine.sandbox = Some("Software\\NoThanksAI-Practice".into());
+            std::env::set_var("APPDATA", std::env::temp_dir().join("no-thanks-ai-practice"));
         }
         _ => {}
     }

@@ -63,7 +63,7 @@ function problems(list) {
   $("problems").replaceChildren(...list.map((t) => el("p", t)));
 }
 
-function draw({ apps }) {
+function draw({ apps, practice }) {
   const focus = document.activeElement?.dataset?.id;
   const auto = apps.filter((a) => a.switches.length), hand = apps.filter((a) => !a.switches.length);
   all = auto.flatMap((a) => a.switches);
@@ -79,6 +79,7 @@ function draw({ apps }) {
   $("main").disabled = !bulk;
   $("main").setAttribute("aria-checked", bulk > 0);
   $("undo").hidden = !all.some(canUndo);
+  $("practice").hidden = !practice;
   $("here").replaceChildren(...auto.map(card));
   $("byhand").hidden = !hand.length;
   $("byhand").lastElementChild.replaceChildren(...hand.map(card));

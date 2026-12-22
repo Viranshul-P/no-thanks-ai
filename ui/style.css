@@ -27,6 +27,7 @@ header { display: flex; gap: 28px; align-items: center; margin-bottom: 36px; }
 #lead { margin-top: 10px; color: var(--soft); }
 .text { background: none; border: 0; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; }
 #undo { margin-top: 6px; }
+#practice { background: var(--lamp); color: #14293d; padding: 8px 14px; margin-bottom: 20px; max-width: none; }
 #problems p { color: var(--warn); font-weight: 600; margin-bottom: 12px; overflow-wrap: anywhere; }
 
 .app { background: var(--plate); border: 1px solid var(--edge); border-radius: 6px; padding: 18px 20px; margin-top: 12px; transition: background .6s, border-color .6s; }
