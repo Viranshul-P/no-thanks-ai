@@ -14,7 +14,13 @@ the steps.
 - **It uses the makers' own settings.** Nothing is patched, deleted or blocked.
 - **It works offline.** No account, no tracking, no connection of its own.
 
-It runs on Windows 11.
+## Get it
+
+[Download no-thanks-ai.exe](https://github.com/Viranshul-P/no-thanks-ai/releases/latest/download/no-thanks-ai.exe) and
+open it. There is nothing to install. It runs on Windows 11.
+
+Windows may say it protected your PC, because the file is new and not signed. Choose "More info", then "Run anyway". If
+you would rather not, you can [build it yourself](#build-it).
 
 ## What it covers
 
