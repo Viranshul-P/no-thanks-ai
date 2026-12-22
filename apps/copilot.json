@@ -1,0 +1,14 @@
+{
+  "name": "Copilot app",
+  "about": "The Copilot app that comes with Windows.",
+  "found_by": [
+    "package:Microsoft.Copilot"
+  ],
+  "steps": [
+    "Open Windows Settings, then Apps, then Installed apps.",
+    "Find Copilot, open its menu (…) and choose Uninstall."
+  ],
+  "limits": "A Windows update can install it again.",
+  "source": "https://learn.microsoft.com/en-us/windows/client-management/manage-windows-copilot",
+  "checked": "2026-12-22"
+}
