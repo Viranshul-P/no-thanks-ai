@@ -1,0 +1,11 @@
+name: Add or fix an app
+description: An app is missing, or its AI did not turn off
+body:
+  - type: input
+    attributes: { label: App and version }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: "What AI should be turned off, and what happened?" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: "The maker's page about turning it off", description: "If you know it. A pull request with this app's file is even better: see CONTRIBUTING.md." }
