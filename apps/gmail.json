@@ -1,0 +1,15 @@
+{
+  "name": "Gmail and Google Workspace",
+  "about": "Gemini and smart features in Gmail, Docs, Drive, Calendar and Meet.",
+  "found_by": [
+    "web"
+  ],
+  "steps": [
+    "On your computer, open Gmail and choose Settings, then See all settings.",
+    "On the General tab, find \"Google Workspace smart features\" and choose \"Manage Workspace smart feature settings\".",
+    "Turn off both settings and choose Save."
+  ],
+  "limits": "This also turns off some features that are not Gemini, such as sorting mail into tabs.",
+  "source": "https://support.google.com/mail/answer/10079371?hl=en",
+  "checked": "2026-12-22"
+}
