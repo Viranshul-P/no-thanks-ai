@@ -1,0 +1,23 @@
+name: CI
+on:
+  push: { branches: [main], tags: ["v*"] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: cargo test --locked
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: windows-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v7
+      - run: cargo build --locked --release
+      - run: gh release create "$env:GITHUB_REF_NAME" target/release/no-thanks-ai.exe --generate-notes
+        env: { GH_TOKEN: "${{ github.token }}" }
