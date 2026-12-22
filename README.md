@@ -32,8 +32,9 @@ how to program.
 - The Copilot button in Edge has to be turned off by hand. The app shows where.
 - Microsoft says its Edge switches do not apply when Edge is signed in with a personal Microsoft account.
 - Microsoft does not list the Recall and Click to Do switches for Windows Home.
-- Updates can turn things back on. Open the app again after a big update and it shows what came back.
-- Undo everything before you delete the app, because the saved settings are restored by the app.
+- Updates can turn things back on. Tick "Tell me at sign-in if something comes back on" and the app checks when you sign
+  in to Windows. It opens only if something changed. The reminder is off until you tick it.
+- Before you delete the app, undo everything and untick the reminder. Only the app can restore your saved settings.
 
 ## Build it
 
