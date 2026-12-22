@@ -1,0 +1,60 @@
+{
+  "name": "Google Chrome",
+  "about": "Gemini, AI Mode, and AI writing and theme tools.",
+  "found_by": [
+    "file:%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe",
+    "file:%ProgramFiles(x86)%\\Google\\Chrome\\Application\\chrome.exe",
+    "file:%LOCALAPPDATA%\\Google\\Chrome\\Application\\chrome.exe"
+  ],
+  "switches": [
+    {
+      "id": "gemini",
+      "name": "Gemini in Chrome",
+      "set": [
+        { "registry": "HKLM\\SOFTWARE\\Policies\\Google\\Chrome", "name": "GeminiSettings", "value": 1 },
+        { "registry": "HKLM\\SOFTWARE\\Policies\\Google\\Chrome", "name": "GeminiActOnWebSettings", "value": 1 }
+      ]
+    },
+    {
+      "id": "ai-mode",
+      "name": "AI Mode in the address bar and new tab page",
+      "set": [
+        { "registry": "HKLM\\SOFTWARE\\Policies\\Google\\Chrome", "name": "AIModeSettings", "value": 1 },
+        { "registry": "HKLM\\SOFTWARE\\Policies\\Google\\Chrome", "name": "SearchContentSharingSettings", "value": 1 }
+      ]
+    },
+    {
+      "id": "writing",
+      "name": "Help me write",
+      "set": [
+        { "registry": "HKLM\\SOFTWARE\\Policies\\Google\\Chrome", "name": "HelpMeWriteSettings", "value": 2 }
+      ]
+    },
+    {
+      "id": "themes",
+      "name": "AI themes",
+      "set": [
+        { "registry": "HKLM\\SOFTWARE\\Policies\\Google\\Chrome", "name": "CreateThemesSettings", "value": 2 }
+      ]
+    },
+    {
+      "id": "devtools",
+      "name": "AI in developer tools",
+      "set": [
+        { "registry": "HKLM\\SOFTWARE\\Policies\\Google\\Chrome", "name": "DevToolsGenAiSettings", "value": 2 }
+      ]
+    },
+    {
+      "id": "local-model",
+      "name": "AI model stored on your PC",
+      "deletes": "Chrome deletes the AI model it downloaded, about 4 GB. Chrome downloads it again if something needs it after you undo.",
+      "set": [
+        { "registry": "HKLM\\SOFTWARE\\Policies\\Google\\Chrome", "name": "GenAILocalFoundationalModelSettings", "value": 1 }
+      ]
+    }
+  ],
+  "limits": "Chrome will say \"Managed by your organization\" in its menu while these are off. That is this app, and it goes away when you undo. AI Overviews in Google Search are separate and stay on.",
+  "then": "Close and reopen Chrome.",
+  "source": "https://github.com/chromium/chromium/tree/main/components/policy/resources/templates/policy_definitions/GenerativeAI",
+  "checked": "2026-12-22"
+}
