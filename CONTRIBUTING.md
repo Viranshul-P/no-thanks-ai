@@ -8,6 +8,10 @@ One app is one file in `apps/`. You can add or fix one in the browser on GitHub,
 
 Tests check your file and tell you in plain words what to fix.
 
+Looking for one to start with? Pick a
+[good first issue](https://github.com/Viranshul-P/no-thanks-ai/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+and comment that you are taking it.
+
 ## Steps a person follows
 
 This is enough for most apps. [`apps/google-photos.json`](apps/google-photos.json) is a good one to copy.
