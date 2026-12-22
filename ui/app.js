@@ -69,8 +69,13 @@ function draw({ apps, practice, reminder }) {
   all = auto.flatMap((a) => a.switches);
   const bulk = all.filter(inBulk).length;
   const on = all.filter(isOn).length, inApps = auto.filter((a) => a.switches.some(isOn)).length;
-  $("title").textContent = on ? `${on} AI switch${on > 1 ? "es" : ""} to turn off in ${inApps} app${inApps > 1 ? "s" : ""}` : "Every switch here is off";
-  $("lead").textContent = bulk
+  const isBack = (s) => s.state === "came_back";
+  const back = all.filter(isBack).length, backIn = auto.filter((a) => a.switches.some(isBack));
+  auto.sort((a, b) => backIn.includes(b) - backIn.includes(a));
+  $("title").textContent = back ? `${back} AI switch${back > 1 ? "es" : ""} came back on` : on ? `${on} AI switch${on > 1 ? "es" : ""} to turn off in ${inApps} app${inApps > 1 ? "s" : ""}` : "Every switch here is off";
+  $("lead").textContent = back
+    ? `Look at ${backIn.map((a) => a.name).join(", ")} below, and press what you want off again. The big switch turns off everything it can.`
+    : bulk
     ? "Press the big switch to turn them off. Windows asks for permission once, and you can undo it any time." +
       (bulk < on ? ` ${on - bulk} of them also delete something, so press those yourself.` : "")
     : on
