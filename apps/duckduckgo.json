@@ -1,0 +1,12 @@
+{
+  "name": "DuckDuckGo",
+  "about": "Search Assist answers and Duck.ai.",
+  "found_by": [
+    "web"
+  ],
+  "steps": [
+    "Search at noai.duckduckgo.com to get results without AI features."
+  ],
+  "source": "https://duckduckgo.com/duckduckgo-help-pages/ai-features/opting-out-of-ai",
+  "checked": "2026-12-22"
+}
