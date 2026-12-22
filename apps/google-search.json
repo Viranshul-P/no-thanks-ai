@@ -1,0 +1,13 @@
+{
+  "name": "Google Search",
+  "about": "AI Overviews above your search results.",
+  "found_by": [
+    "web"
+  ],
+  "steps": [
+    "After you search, choose the Web filter under the search box. It shows links without AI Overviews."
+  ],
+  "limits": "Google says AI Overviews cannot be turned off. You have to pick the filter for each search.",
+  "source": "https://support.google.com/websearch/answer/14901683?hl=en",
+  "checked": "2026-12-22"
+}
