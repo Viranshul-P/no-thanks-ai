@@ -1,0 +1,14 @@
+{
+  "name": "WhatsApp",
+  "about": "Meta AI.",
+  "found_by": [
+    "package:5319275A.WhatsAppDesktop",
+    "web"
+  ],
+  "steps": [
+    "There is no off switch. Do not open the Meta AI chat, and do not mention @Meta AI in groups."
+  ],
+  "limits": "WhatsApp gives no way to remove Meta AI.",
+  "source": "https://faq.whatsapp.com/2257017191175152",
+  "checked": "2026-11-17"
+}
