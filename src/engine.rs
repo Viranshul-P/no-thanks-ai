@@ -70,7 +70,9 @@ impl Engine {
         let mut saved = self.load(app, sw)?.unwrap_or_default();
         for s in &sw.set {
             if !saved.iter().any(|o| o.registry == s.registry && o.file == s.file && o.name == s.name) {
-                saved.push(self.read_old(s)?);
+                let mut old = self.read_old(s)?;
+                old.first_new_key = self.made_by_us(sw, s.registry.as_deref(), old.first_new_key)?;
+                saved.push(old);
             }
         }
         self.save(app, sw, Some(&saved))?;
@@ -141,6 +143,27 @@ impl Engine {
             saved.old = Old::Json(v);
         }
         Ok(saved)
+    }
+
+    /// The topmost key above `registry` that this app created, also for another switch. Whichever is undone last
+    /// must remove it.
+    fn made_by_us(&self, sw: &Switch, registry: Option<&str>, own: Option<String>) -> Res<Option<String>> {
+        let reg = self.backup_key(sw);
+        let (root, path) = self.locate(&reg);
+        let (Some(target), Some(key)) = (registry, found(root.open_subkey(path), &reg)?) else { return Ok(own) };
+        let mut top = own;
+        for name in key.enum_values().flatten().map(|(name, _)| name) {
+            let text: String = key.get_value(&name).map_err(|e| why(&reg, e))?;
+            let saved: Vec<Saved> = serde_json::from_str(&text).unwrap_or_default();
+            for k in saved.into_iter().filter_map(|s| s.first_new_key) {
+                if format!("{target}\\").starts_with(&format!("{k}\\"))
+                    && top.as_ref().is_none_or(|t| k.len() < t.len())
+                {
+                    top = Some(k);
+                }
+            }
+        }
+        Ok(top)
     }
 
     fn write(&self, s: &Setting) -> Res<()> {
@@ -376,6 +399,27 @@ mod tests {
         assert_eq!(e.state(&a, s).unwrap(), State::On);
         assert!(b.key("HKLM\\SOFTWARE\\Policies\\Maker").is_err(), "empty keys must be removed");
         assert!(b.key("HKLM\\SOFTWARE\\Policies").is_ok(), "keys that existed before must stay");
+    }
+
+    #[test]
+    fn switches_that_share_a_key_leave_no_trace_in_any_order() {
+        let mut apps = [KEY, KEY, "HKLM\\SOFTWARE\\Policies\\Maker\\Other"]
+            .map(|key| app(json!([{"registry": key, "name": "Chat", "value": 0}])));
+        apps[1].switches[0].set[0].name = "Mode".into();
+        apps[1].id = "two".into();
+        apps[2].id = "three".into();
+        for order in [[0, 1, 2], [2, 1, 0], [1, 0, 2], [0, 2, 1]] {
+            let b = Box::new(&format!("share-{order:?}"));
+            b.make("HKLM\\SOFTWARE\\Policies");
+            for a in &apps {
+                b.0.turn_off(a, &a.switches[0]).unwrap();
+            }
+            for a in order.map(|i| &apps[i]) {
+                b.0.undo(a, &a.switches[0]).unwrap();
+            }
+            assert!(b.key("HKLM\\SOFTWARE\\Policies\\Maker").is_err());
+            assert!(b.key("HKLM\\SOFTWARE\\Policies").is_ok());
+        }
     }
 
     #[test]
