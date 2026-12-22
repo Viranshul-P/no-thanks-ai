@@ -76,7 +76,7 @@ request what you saw in the app before, after, and after undo.
 ## Other ways to help
 
 - **Check an old file.** Open its `source`, fix what moved, and set `checked` to today.
-- **Apps still missing:** Zoom, Teams, Outlook, Slack, Notion, Discord, Opera, Vivaldi, Cursor, JetBrains IDEs, Canva,
+- **Apps still missing:** Zoom, Teams, Outlook, Slack, Notion, Discord, Opera, Cursor, JetBrains IDEs, Canva,
   Photoshop, Grammarly, Facebook, Instagram, X, Snapchat, Reddit, YouTube, Bing.
 
 ## Changing the program
