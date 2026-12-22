@@ -1,58 +1,75 @@
 # No Thanks AI
 
-Turn off the AI in the apps you already use. One switch for everything, and one click to undo it.
+**Turn off the AI in your Windows apps with one switch.** Changed your mind? One click brings it back.
 
-![The No Thanks AI window, with one big switch above a list of apps](docs/window.png)
+### [⬇ Download for Windows 11](https://github.com/Viranshul-P/no-thanks-ai/releases/latest/download/no-thanks-ai.exe)
 
-AI features now sit in browsers, Notepad, Paint, code editors, mail and search. Each one hides its off switch
-somewhere else. No Thanks AI finds the apps on your PC and turns off what can be turned off. For the rest, it shows
-the steps.
+Free. No account. Nothing to install.
 
-- **It can be undone.** The old value of every setting is saved before it changes. A few switches also make the app
-  delete something, such as pictures saved by Recall. Those tell you first, and the big switch never presses them.
-- **It says when it can't.** If a maker gives no off switch, or says one may not work on your PC, you see that.
-- **It uses the makers' own settings.** Nothing is patched, deleted or blocked.
-- **It works offline.** No account, no tracking, no connection of its own.
+[How to use it](#how-to-use-it) | [Apps](#apps) | [Questions](#questions) | [Help out](#help-out)
 
-## Get it
+![The No Thanks AI window: one big switch, and a list of apps below it](docs/window.png)
 
-[Download no-thanks-ai.exe](https://github.com/Viranshul-P/no-thanks-ai/releases/latest/download/no-thanks-ai.exe) and
-open it. There is nothing to install. It runs on Windows 11.
+## How to use it
 
-Windows may say it protected your PC, because the file is new and not signed. Choose "More info", then "Run anyway". If
-you would rather not, you can [build it yourself](#build-it).
+1. Download the file and open it.
+2. Press the big switch, or pick single switches below it.
+3. Say yes when Windows asks for permission, then restart your apps.
 
-## What it covers
+To get everything back, press **Undo everything**.
 
-It can switch AI off in Chrome, Edge, Brave, Firefox, Windows (Recall and Click to Do), Notepad, Paint and VS Code.
+## Apps
 
-It shows the steps for Gmail and Google Workspace, Google Search, Google Photos, Word, Excel and PowerPoint, Adobe
-Acrobat, the Copilot app, LinkedIn, DuckDuckGo and WhatsApp.
+| The app turns AI off for you | The app shows you the steps |
+| --- | --- |
+| Chrome | Gmail and Google Workspace |
+| Edge | Google Search |
+| Brave | Google Photos |
+| Firefox | Word, Excel and PowerPoint |
+| Windows (Recall, Click to Do) | Adobe Acrobat |
+| Notepad | Copilot app |
+| Paint | LinkedIn |
+| VS Code | DuckDuckGo |
 
-Each app is one small file in [`apps/`](apps). Is yours missing? [Add it](CONTRIBUTING.md). You do not need to know
-how to program.
+Some AI has no off switch, such as Meta AI in WhatsApp. The app tells you when that is so.
 
-## Good to know
+**Is your app missing?** [Ask for it](https://github.com/Viranshul-P/no-thanks-ai/issues/new/choose) or
+[add it yourself](CONTRIBUTING.md).
 
-- Browsers say "Managed by your organization" while their AI is off. That is this app. It goes away when you undo.
-- The Copilot button in Edge has to be turned off by hand. The app shows where.
-- Microsoft says its Edge switches do not apply when Edge is signed in with a personal Microsoft account.
-- Microsoft does not list the Recall and Click to Do switches for Windows Home.
-- Updates can turn things back on. Tick "Tell me at sign-in if something comes back on" and the app checks when you sign
-  in to Windows. It opens only if something changed. The reminder is off until you tick it.
-- Before you delete the app, undo everything and untick the reminder. Only the app can restore your saved settings.
+## Questions
 
-## Build it
+**Windows says it protected my PC. Why?**
+The file is new and not signed. Choose **More info**, then **Run anyway**. All the code is here for anyone to check.
 
-You need [Rust](https://rustup.rs) and the Visual Studio C++ build tools.
+**Is it safe?**
+It only uses the settings each app's maker made for this, and saves your old settings first. It sends nothing anywhere.
+Three switches also delete something, such as pictures saved by Recall. The app warns you first, and the big switch
+leaves them alone.
 
-```powershell
-cargo run -- --practice
-```
+**Why does my browser say "Managed by your organization"?**
+That is this app keeping the AI off. The message goes away when you undo.
 
-Practice mode has every button working, but only on copies of the settings. Leave out `-- --practice` to change your
-real settings.
+**Edge still shows Copilot. Why?**
+Its toolbar button has to be turned off by hand, and the app shows where. Microsoft also says its switches do not work
+while Edge is signed in with a personal Microsoft account.
 
-## Licence
+**Do all the switches work on Windows Home?**
+Microsoft does not list the Recall and Click to Do switches for Windows Home, so those two may do nothing there.
 
-[MIT](LICENSE)
+**Can an update turn AI back on?**
+Yes. Tick **Tell me at sign-in if something comes back on**, and the app opens when that happens.
+
+**How do I remove it?**
+Press **Undo everything**, untick the sign-in reminder, then delete the file.
+
+## Help out
+
+You can add an app without knowing how to program. It is one small file, and you can do it in your browser.
+
+- [Pick an easy task](https://github.com/Viranshul-P/no-thanks-ai/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+- [Read the short guide](CONTRIBUTING.md)
+- [Report a problem](https://github.com/Viranshul-P/no-thanks-ai/issues/new/choose)
+
+If this helped you, a star helps other people find it.
+
+Free to use and change under the [MIT licence](LICENSE).
