@@ -1,0 +1,16 @@
+{
+  "name": "Word, Excel and PowerPoint",
+  "about": "Copilot in Microsoft 365 apps.",
+  "found_by": [
+    "file:%ProgramFiles%\\Microsoft Office\\root\\Office16\\WINWORD.EXE",
+    "file:%ProgramFiles(x86)%\\Microsoft Office\\root\\Office16\\WINWORD.EXE"
+  ],
+  "steps": [
+    "In Word, open File, then Options, then Copilot.",
+    "Clear \"Enable Copilot\", choose OK, and restart the app.",
+    "Do the same in Excel and in PowerPoint. Each app has its own setting."
+  ],
+  "limits": "If there is no Copilot page in Options, your version of Office does not have Copilot.",
+  "source": "https://support.microsoft.com/en-us/office/how-to-turn-off-copilot-in-microsoft-365-family-and-personal-subscriptions-bc7e530b-152d-4123-8e78-edc06f8b85f1",
+  "checked": "2026-12-22"
+}
