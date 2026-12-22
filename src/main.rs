@@ -31,6 +31,11 @@ impl Data {
             .collect()
     }
 
+    fn came_back(&self) -> bool {
+        let mut switches = self.apps.iter().flat_map(|a| a.switches.iter().map(move |s| (a, s)));
+        switches.any(|(a, s)| matches!(self.engine.state(a, s), Ok(State::CameBack)))
+    }
+
     fn apply(&self, app: &App, sw: &Switch, off: bool) -> Result<(), String> {
         if off {
             self.engine.turn_off(app, sw)
@@ -42,7 +47,8 @@ impl Data {
 
 #[tauri::command(async)]
 fn list(data: tauri::State<Data>) -> Value {
-    json!({ "practice": data.engine.sandbox.is_some(), "apps": scan(&data.engine, &data.apps) })
+    let reminder = data.engine.reminder().unwrap_or(false);
+    json!({ "practice": data.engine.sandbox.is_some(), "reminder": reminder, "apps": scan(&data.engine, &data.apps) })
 }
 
 /// Turns switches off, or undoes that. Returns what went wrong, in plain words.
@@ -80,6 +86,15 @@ fn change(ids: Vec<String>, off: bool, data: tauri::State<Data>) -> Vec<String> 
         }
     }
     problems
+}
+
+#[tauri::command(async)]
+fn set_reminder(on: bool, data: tauri::State<Data>) -> Result<(), String> {
+    data.engine.set_reminder(on, &my_path())
+}
+
+fn my_path() -> String {
+    std::env::current_exe().unwrap_or_default().to_string_lossy().into()
 }
 
 #[tauri::command(async)]
@@ -137,9 +152,17 @@ fn main() {
         }
         _ => {}
     }
+    // Windows starts the app like this at sign-in. Stay out of sight unless there is something to say.
+    if args.iter().any(|a| a == "--check") && !data.came_back() {
+        return;
+    }
+    // Keeps the reminder working after the app was moved to another folder.
+    if data.engine.reminder() == Ok(true) {
+        let _ = data.engine.set_reminder(true, &my_path());
+    }
     tauri::Builder::default()
         .manage(data)
-        .invoke_handler(tauri::generate_handler![list, change, open_source])
+        .invoke_handler(tauri::generate_handler![list, change, set_reminder, open_source])
         .run(tauri::generate_context!())
         .expect("the window could not open");
 }

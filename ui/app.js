@@ -63,7 +63,7 @@ function problems(list) {
   $("problems").replaceChildren(...list.map((t) => el("p", t)));
 }
 
-function draw({ apps, practice }) {
+function draw({ apps, practice, reminder }) {
   const focus = document.activeElement?.dataset?.id;
   const auto = apps.filter((a) => a.switches.length), hand = apps.filter((a) => !a.switches.length);
   all = auto.flatMap((a) => a.switches);
@@ -79,6 +79,8 @@ function draw({ apps, practice }) {
   $("main").disabled = !bulk;
   $("main").setAttribute("aria-checked", bulk > 0);
   $("undo").hidden = !all.some(canUndo);
+  $("remind").hidden = !reminder && !all.some(canUndo);
+  $("remind").firstElementChild.checked = reminder;
   $("practice").hidden = !practice;
   $("here").replaceChildren(...auto.map(card));
   $("byhand").hidden = !hand.length;
@@ -102,4 +104,9 @@ async function change(ids, off) {
 
 $("main").onclick = () => change(all.filter(inBulk).map((s) => s.id), true);
 $("undo").onclick = () => change(all.filter(canUndo).map((s) => s.id), false);
+$("remind").firstElementChild.onchange = async (e) => {
+  problems([]);
+  await invoke("set_reminder", { on: e.target.checked }).catch((err) => problems([err]));
+  draw(await invoke("list"));
+};
 invoke("list").then(draw, (e) => problems([String(e)]));
