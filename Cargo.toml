@@ -1,0 +1,17 @@
+[package]
+name = "no-thanks-ai"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Turn off the AI features in the apps you use, and undo it any time."
+
+[lib]
+name = "no_thanks_ai"
+path = "src/lib.rs"
+
+[dependencies]
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
