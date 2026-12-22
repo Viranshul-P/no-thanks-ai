@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>No Thanks AI</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header>
+  <button id="main" class="rocker big" role="switch" aria-labelledby="title" disabled><i></i></button>
+  <div>
+    <h1 id="title">Looking for AI on this PC</h1>
+    <p id="lead"></p>
+    <button id="undo" class="text" hidden>Undo everything</button>
+  </div>
+</header>
+<div id="problems" role="alert"></div>
+<main>
+  <section id="here"></section>
+  <section id="byhand" hidden>
+    <h2>Turn these off yourself</h2>
+    <p>No program can switch these for you. The steps come from each maker's own help page.</p>
+    <div></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

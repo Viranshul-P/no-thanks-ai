@@ -1,0 +1,55 @@
+:root {
+  color-scheme: light;
+  --wall: #d9e3e8; --plate: #f7fafb; --edge: #b4c4cd; --ink: #14293d; --soft: #45596a;
+  --navy: #1b3a5c; --lamp: #f2b632; --well: #c3d0d8; --rocker: #ffffff; --warn: #8a3412;
+  --label: Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif;
+  color: var(--ink); background: var(--wall);
+  font: 15px/1.5 "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  transition: background .6s, color .6s;
+}
+* { box-sizing: border-box; }
+body { max-width: 740px; margin: 0 auto; padding: 36px 28px 64px; }
+h1, h2, h3 { font-family: var(--label); font-weight: 600; margin: 0; line-height: 1.15; }
+h1 { font-size: 36px; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 24px; margin-top: 48px; }
+h3 { font-size: 19px; }
+p { margin: 0; max-width: 62ch; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+
+header { display: flex; gap: 28px; align-items: center; margin-bottom: 36px; }
+#lead { margin-top: 10px; color: var(--soft); }
+.text { background: none; border: 0; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; }
+#undo { margin-top: 6px; }
+#problems p { color: var(--warn); font-weight: 600; margin-bottom: 12px; overflow-wrap: anywhere; }
+
+.app { background: var(--plate); border: 1px solid var(--edge); border-radius: 6px; padding: 18px 20px; margin-top: 12px; transition: background .6s, border-color .6s; }
+.app > p, .note { color: var(--soft); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 10px 0; border-top: 1px solid var(--edge); }
+.app > p + .row { margin-top: 14px; }
+.row small { display: block; color: var(--soft); font-size: 13px; }
+.row small.warn { color: var(--warn); }
+.note { font-size: 13.5px; margin-top: 10px; }
+ol { margin: 10px 0 0; padding-left: 22px; max-width: 62ch; }
+#byhand > p { color: var(--soft); margin: 6px 0 16px; }
+
+/* A wall switch. Lit while the AI is on, pressed flat when it is off. */
+.rocker { flex: none; width: 58px; height: 32px; padding: 3px; border: 0; border-radius: 7px; background: var(--well); display: flex; }
+.rocker i { width: 50%; border-radius: 5px; background: var(--rocker); box-shadow: 0 2px 0 var(--edge); transition: transform .16s; }
+.rocker[aria-checked=true] { background: var(--lamp); }
+.rocker[aria-checked=true] i { transform: translateX(100%); box-shadow: 0 2px 0 #b98412; }
+.rocker:disabled { cursor: default; opacity: .55; }
+.rocker.big { width: 92px; height: 148px; padding: 8px; border-radius: 14px; flex-direction: column; box-shadow: 0 0 0 9px var(--plate), 0 0 0 10px var(--edge); margin: 10px; }
+.rocker.big i { width: 100%; height: 50%; border-radius: 9px; transform: translateY(100%); box-shadow: 0 -3px 0 var(--edge); }
+.rocker.big[aria-checked=true] i { transform: none; box-shadow: 0 4px 0 #b98412; }
+.rocker.big:disabled { opacity: 1; }
+.busy .rocker, .busy .text { pointer-events: none; }
+.busy { cursor: progress; }
+
+@media (max-width: 520px) {
+  body { padding: 24px 16px 48px; }
+  header { gap: 16px; align-items: flex-start; }
+  h1 { font-size: 27px; }
+  .rocker.big { width: 64px; height: 104px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
