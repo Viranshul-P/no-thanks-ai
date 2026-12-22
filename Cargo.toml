@@ -1,6 +1,6 @@
 [package]
 name = "no-thanks-ai"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "MIT"
 description = "Turn off the AI features in the apps you use, and undo it any time."
