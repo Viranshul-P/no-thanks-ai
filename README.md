@@ -1,0 +1,51 @@
+# No Thanks AI
+
+Turn off the AI in the apps you already use. One switch for everything, and one click to undo it.
+
+![The No Thanks AI window, with one big switch above a list of apps](docs/window.png)
+
+AI features now sit in browsers, Notepad, Paint, code editors, mail and search. Each one hides its off switch
+somewhere else. No Thanks AI finds the apps on your PC and turns off what can be turned off. For the rest, it shows
+the steps.
+
+- **It can be undone.** The old value of every setting is saved before it changes. A few switches also make the app
+  delete something, such as pictures saved by Recall. Those tell you first, and the big switch never presses them.
+- **It says when it can't.** If a maker gives no off switch, or says one may not work on your PC, you see that.
+- **It uses the makers' own settings.** Nothing is patched, deleted or blocked.
+- **It works offline.** No account, no tracking, no connection of its own.
+
+It runs on Windows 11.
+
+## What it covers
+
+It can switch AI off in Chrome, Edge, Brave, Firefox, Windows (Recall and Click to Do), Notepad, Paint and VS Code.
+
+It shows the steps for Gmail and Google Workspace, Google Search, Google Photos, Word, Excel and PowerPoint, Adobe
+Acrobat, the Copilot app, LinkedIn, DuckDuckGo and WhatsApp.
+
+Each app is one small file in [`apps/`](apps). Is yours missing? [Add it](CONTRIBUTING.md). You do not need to know
+how to program.
+
+## Good to know
+
+- Browsers say "Managed by your organization" while their AI is off. That is this app. It goes away when you undo.
+- The Copilot button in Edge has to be turned off by hand. The app shows where.
+- Microsoft says its Edge switches do not apply when Edge is signed in with a personal Microsoft account.
+- Microsoft does not list the Recall and Click to Do switches for Windows Home.
+- Updates can turn things back on. Open the app again after a big update and it shows what came back.
+- Undo everything before you delete the app, because the saved settings are restored by the app.
+
+## Build it
+
+You need [Rust](https://rustup.rs) and the Visual Studio C++ build tools.
+
+```powershell
+cargo run -- --practice
+```
+
+Practice mode has every button working, but only on copies of the settings. Leave out `-- --practice` to change your
+real settings.
+
+## Licence
+
+[MIT](LICENSE)
