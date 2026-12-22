@@ -1,0 +1,29 @@
+{
+  "name": "Brave",
+  "about": "Leo, the AI assistant, and AI features that run on your PC.",
+  "found_by": [
+    "file:%ProgramFiles%\\BraveSoftware\\Brave-Browser\\Application\\brave.exe",
+    "file:%ProgramFiles(x86)%\\BraveSoftware\\Brave-Browser\\Application\\brave.exe",
+    "file:%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\Application\\brave.exe"
+  ],
+  "switches": [
+    {
+      "id": "leo",
+      "name": "Leo",
+      "set": [
+        { "registry": "HKLM\\SOFTWARE\\Policies\\BraveSoftware\\Brave", "name": "BraveAIChatEnabled", "value": 0 }
+      ]
+    },
+    {
+      "id": "local-ai",
+      "name": "AI that runs on your PC",
+      "set": [
+        { "registry": "HKLM\\SOFTWARE\\Policies\\BraveSoftware\\Brave", "name": "BraveLocalAIEnabled", "value": 0 }
+      ]
+    }
+  ],
+  "limits": "Brave will say \"Managed by your organization\" in its menu while these are off. That is this app, and it goes away when you undo. AI answers in Brave Search are separate and stay on.",
+  "then": "Close and reopen Brave.",
+  "source": "https://github.com/brave/brave-core/tree/master/components/policy/resources/templates/policy_definitions/BraveSoftware",
+  "checked": "2026-12-22"
+}
