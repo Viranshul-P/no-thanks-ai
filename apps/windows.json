@@ -1,0 +1,30 @@
+{
+  "name": "Windows",
+  "about": "Recall, which saves pictures of your screen, and Click to Do.",
+  "found_by": [
+    "windows"
+  ],
+  "switches": [
+    {
+      "id": "recall",
+      "name": "Recall saving pictures of your screen",
+      "deletes": "Windows deletes the screen pictures Recall already saved. Undo cannot bring them back.",
+      "set": [
+        { "registry": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI", "name": "DisableAIDataAnalysis", "value": 1 }
+      ],
+      "not_on_home": true
+    },
+    {
+      "id": "click-to-do",
+      "name": "Click to Do",
+      "set": [
+        { "registry": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI", "name": "DisableClickToDo", "value": 1 }
+      ],
+      "not_on_home": true
+    }
+  ],
+  "limits": "Recall and Click to Do only exist on Copilot+ PCs. On other PCs these switches change nothing you can see.",
+  "then": "Restart your PC.",
+  "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai",
+  "checked": "2026-12-22"
+}
