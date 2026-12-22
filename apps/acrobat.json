@@ -1,0 +1,14 @@
+{
+  "name": "Adobe Acrobat",
+  "about": "AI Assistant and AI summaries of PDFs.",
+  "found_by": [
+    "file:%ProgramFiles%\\Adobe\\Acrobat DC\\Acrobat\\Acrobat.exe",
+    "file:%ProgramFiles(x86)%\\Adobe\\Acrobat Reader DC\\Reader\\AcroRd32.exe"
+  ],
+  "steps": [
+    "In Acrobat, open Menu, then Preferences, then Generative AI.",
+    "Clear \"Enable generative AI features\" and choose OK."
+  ],
+  "source": "https://helpx.adobe.com/acrobat/desktop/use-acrobat-ai/set-up-acrobat-generative-ai/turn-off-ai.html",
+  "checked": "2026-12-22"
+}
