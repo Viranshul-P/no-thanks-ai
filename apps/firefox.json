@@ -1,0 +1,22 @@
+{
+  "name": "Firefox",
+  "about": "The AI chatbot sidebar, link previews, tab grouping and other AI features.",
+  "found_by": [
+    "file:%ProgramFiles%\\Mozilla Firefox\\firefox.exe",
+    "file:%ProgramFiles(x86)%\\Mozilla Firefox\\firefox.exe",
+    "file:%LOCALAPPDATA%\\Mozilla Firefox\\firefox.exe"
+  ],
+  "switches": [
+    {
+      "id": "ai",
+      "name": "All AI features in Firefox",
+      "set": [
+        { "registry": "HKLM\\SOFTWARE\\Policies\\Mozilla\\Firefox\\AIControls\\Default", "name": "Value", "value": "blocked" }
+      ]
+    }
+  ],
+  "limits": "This also turns off page translation, which Firefox counts as AI, and removes AI models Firefox downloaded. Firefox will say \"Managed by your organization\" in its menu while these are off. That is this app, and it goes away when you undo.",
+  "then": "Close and reopen Firefox.",
+  "source": "https://firefox-admin-docs.mozilla.org/reference/policies/aicontrols/",
+  "checked": "2026-12-22"
+}
