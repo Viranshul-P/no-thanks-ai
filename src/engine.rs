@@ -1,9 +1,10 @@
 //! Reads, changes and restores settings. Every old value is saved before it is changed.
 
 use crate::apps::{App, Setting, Switch};
+use jsonc_parser::cst::{CstInputValue, CstObject, CstRootNode};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use std::io;
+use std::{fs, io, path::Path};
 use winreg::{enums::*, RegKey, RegValue, HKCU, HKLM};
 
 pub type Res<T> = Result<T, String>;
@@ -44,13 +45,14 @@ struct Saved {
 enum Old {
     Missing,
     Registry { kind: u32, bytes: Vec<u8> },
+    Json(Value),
 }
 
 impl Engine {
     pub fn state(&self, app: &App, sw: &Switch) -> Res<State> {
         let mut off = true;
         for s in &sw.set {
-            off &= self.is_set(s.registry.as_deref(), &s.name, &s.value)?;
+            off &= self.is_set(s.registry.as_deref(), s.file.as_deref(), &s.name, &s.value)?;
         }
         Ok(match (off, self.load(app, sw)?.is_some()) {
             (true, true) => State::Off,
@@ -84,7 +86,7 @@ impl Engine {
     pub fn undo(&self, app: &App, sw: &Switch) -> Res<()> {
         for s in self.load(app, sw)?.unwrap_or_default() {
             // Leave a value alone when someone else changed it after us.
-            if self.is_set(s.registry.as_deref(), &s.name, &s.new)? {
+            if self.is_set(s.registry.as_deref(), s.file.as_deref(), &s.name, &s.new)? {
                 self.restore(&s)?;
             }
             if let (Some(reg), Some(first)) = (&s.registry, &s.first_new_key) {
@@ -94,7 +96,7 @@ impl Engine {
         self.save(app, sw, None)
     }
 
-    fn is_set(&self, registry: Option<&str>, name: &str, want: &Value) -> Res<bool> {
+    fn is_set(&self, registry: Option<&str>, file: Option<&str>, name: &str, want: &Value) -> Res<bool> {
         if let Some(reg) = registry {
             let (root, path) = self.locate(reg);
             let Some(key) = found(root.open_subkey(path), reg)? else { return Ok(false) };
@@ -103,7 +105,7 @@ impl Engine {
                 _ => key.get_value::<u32, _>(name).is_ok_and(|v| Some(v as u64) == want.as_u64()),
             });
         }
-        Err("Settings files cannot be changed yet".into())
+        Ok(read_json(file.unwrap_or_default())?.1.and_then(|o| json_get(&o, name)).as_ref() == Some(want))
     }
 
     fn read_old(&self, s: &Setting) -> Res<Saved> {
@@ -134,13 +136,16 @@ impl Engine {
                     }
                 }
             }
+        } else if let Some(v) = read_json(s.file.as_deref().unwrap_or_default())?.1.and_then(|o| json_get(&o, &s.name))
+        {
+            saved.old = Old::Json(v);
         }
         Ok(saved)
     }
 
     fn write(&self, s: &Setting) -> Res<()> {
         let Some(reg) = &s.registry else {
-            return Err("Settings files cannot be changed yet".into());
+            return write_json(s.file.as_deref().unwrap_or_default(), &s.name, Some(&s.value));
         };
         let (root, path) = self.locate(reg);
         let (key, _) = root.create_subkey(path).map_err(|e| why(reg, e))?;
@@ -153,7 +158,8 @@ impl Engine {
 
     fn restore(&self, s: &Saved) -> Res<()> {
         let Some(reg) = &s.registry else {
-            return Err("Settings files cannot be changed yet".into());
+            let old = if let Old::Json(v) = &s.old { Some(v) } else { None };
+            return write_json(s.file.as_deref().unwrap_or_default(), &s.name, old);
         };
         let (root, path) = self.locate(reg);
         let key = root.open_subkey_with_flags(path, KEY_READ | KEY_WRITE).map_err(|e| why(reg, e))?;
@@ -270,6 +276,53 @@ pub fn expand(path: &str) -> Option<String> {
     }
 }
 
+/// Settings files may hold comments, so they are edited in place instead of rewritten.
+fn read_json(file: &str) -> Res<(CstRootNode, Option<CstObject>)> {
+    let path = expand(file).ok_or_else(|| format!("{file}: unknown folder"))?;
+    let text = found(fs::read_to_string(&path), &path)?.unwrap_or_default();
+    let root =
+        CstRootNode::parse(&text, &Default::default()).map_err(|e| format!("{path} has a mistake in it: {e}"))?;
+    let object = root.object_value();
+    if object.is_none() && root.value().is_some() {
+        return Err(format!("{path} is not a settings file"));
+    }
+    Ok((root, object))
+}
+
+fn json_get(o: &CstObject, name: &str) -> Option<Value> {
+    o.get(name)?.value()?.to_serde_value()
+}
+
+fn write_json(file: &str, name: &str, value: Option<&Value>) -> Res<()> {
+    let (root, _) = read_json(file)?;
+    let object = root.object_value_or_set();
+    match (object.get(name), value) {
+        (Some(p), Some(v)) => p.set_value(input(v)),
+        (None, Some(v)) => {
+            object.append(name, input(v));
+        }
+        (Some(p), None) => p.remove(),
+        (None, None) => return Ok(()),
+    }
+    let path = expand(file).ok_or_else(|| format!("{file}: unknown folder"))?;
+    // Write beside the real file and swap, so a crash cannot leave half a file.
+    let real = fs::canonicalize(&path).unwrap_or_else(|_| Path::new(&path).into());
+    let temp = real.with_extension("json.no-thanks-ai");
+    fs::create_dir_all(real.parent().unwrap_or(&real)).map_err(|e| why(&path, e))?;
+    fs::write(&temp, root.to_string()).and_then(|_| fs::rename(&temp, &real)).map_err(|e| why(&path, e))
+}
+
+fn input(v: &Value) -> CstInputValue {
+    match v {
+        Value::Null => CstInputValue::Null,
+        Value::Bool(b) => CstInputValue::Bool(*b),
+        Value::Number(n) => CstInputValue::Number(n.to_string()),
+        Value::String(s) => CstInputValue::String(s.clone()),
+        Value::Array(a) => CstInputValue::Array(a.iter().map(input).collect()),
+        Value::Object(o) => CstInputValue::Object(o.iter().map(|(k, v)| (k.clone(), input(v))).collect()),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -359,5 +412,52 @@ mod tests {
         e.turn_off(&a, s).unwrap();
         e.undo(&a, s).unwrap();
         assert_eq!(e.state(&a, s).unwrap(), State::OffElsewhere);
+    }
+
+    #[test]
+    fn a_failed_change_is_rolled_back() {
+        let bad = "%NO_SUCH_VARIABLE%\\settings.json";
+        let good = std::env::temp_dir().join(format!("no-thanks-ai-roll-{}.json", std::process::id()));
+        fs::write(&good, "{}").unwrap();
+        let locked = std::env::temp_dir().join(format!("no-thanks-ai-ro-{}.json", std::process::id()));
+        fs::write(&locked, "{}").unwrap();
+        let mut p = fs::metadata(&locked).unwrap().permissions();
+        p.set_readonly(true);
+        fs::set_permissions(&locked, p.clone()).unwrap();
+        let b = Box::new("roll");
+        let a =
+            app(json!([{"file": good, "name": "ai", "value": false}, {"file": locked, "name": "ai", "value": false}]));
+        let result = b.0.turn_off(&a, &a.switches[0]);
+        #[allow(clippy::permissions_set_readonly_false)]
+        p.set_readonly(false);
+        fs::set_permissions(&locked, p).unwrap();
+        assert!(result.is_err());
+        assert_eq!(b.0.state(&a, &a.switches[0]).unwrap(), State::On);
+        assert_eq!(fs::read_to_string(&good).unwrap().split_whitespace().collect::<String>(), "{}");
+        let a = app(json!([{"file": bad, "name": "ai", "value": false}]));
+        assert!(b.0.turn_off(&a, &a.switches[0]).is_err());
+        for f in [good, locked] {
+            let _ = fs::remove_file(f);
+        }
+    }
+
+    #[test]
+    fn settings_file_keeps_comments_and_undo_is_exact() {
+        let file = std::env::temp_dir().join(format!("no-thanks-ai-{}.json", std::process::id()));
+        let before = "{\n    // my font\n    \"editor.fontSize\": 14,\n    \"list\": [1, 2], // two\n}\n";
+        fs::write(&file, before).unwrap();
+        let (b, a) = (Box::new("file"), app(json!([{"file": file, "name": "chat.disableAIFeatures", "value": true}])));
+        let (e, s) = (&b.0, &a.switches[0]);
+        e.turn_off(&a, s).unwrap();
+        let after = fs::read_to_string(&file).unwrap();
+        assert!(after.contains("// my font") && after.contains("\"chat.disableAIFeatures\": true"), "{after}");
+        assert_eq!(e.state(&a, s).unwrap(), State::Off);
+        e.undo(&a, s).unwrap();
+        assert_eq!(fs::read_to_string(&file).unwrap(), before);
+
+        fs::write(&file, "{ broken").unwrap();
+        assert!(e.turn_off(&a, s).is_err());
+        assert_eq!(fs::read_to_string(&file).unwrap(), "{ broken", "a broken file must not be overwritten");
+        let _ = fs::remove_file(file);
     }
 }
