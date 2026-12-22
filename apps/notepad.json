@@ -1,0 +1,15 @@
+{
+  "name": "Notepad",
+  "about": "Copilot buttons that write, rewrite and summarize text.",
+  "found_by": ["package:Microsoft.WindowsNotepad"],
+  "switches": [
+    {
+      "id": "ai",
+      "name": "All AI features in Notepad",
+      "set": [{ "registry": "HKLM\\SOFTWARE\\Policies\\WindowsNotepad", "name": "DisableAIFeatures", "value": 1 }]
+    }
+  ],
+  "then": "Close and reopen Notepad.",
+  "source": "https://learn.microsoft.com/en-us/windows/client-management/manage-notepad",
+  "checked": "2026-12-22"
+}
