@@ -10,6 +10,9 @@ use winreg::{enums::*, RegKey, RegValue, HKCU, HKLM};
 pub type Res<T> = Result<T, String>;
 
 const BACKUP: &str = "SOFTWARE\\NoThanksAI\\Backup";
+/// Windows starts everything listed here when this user signs in.
+const SIGN_IN: &str = "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run";
+const REMINDER: &str = "NoThanksAI";
 
 /// Where changes go. A sandbox sends whole-PC settings to a private key of the current user instead.
 #[derive(Clone, Default)]
@@ -210,6 +213,23 @@ impl Engine {
             path = &path[..path.rfind('\\').unwrap_or(0)];
         }
         Ok(())
+    }
+
+    pub fn reminder(&self) -> Res<bool> {
+        let (root, path) = self.locate(SIGN_IN);
+        let Some(key) = found(root.open_subkey(path), SIGN_IN)? else { return Ok(false) };
+        Ok(found(key.get_raw_value(REMINDER), SIGN_IN)?.is_some())
+    }
+
+    /// Checks at every sign-in whether something came back on. `program` is this app's own path.
+    pub fn set_reminder(&self, on: bool, program: &str) -> Res<()> {
+        let (root, path) = self.locate(SIGN_IN);
+        let (key, _) = root.create_subkey(path).map_err(|e| why(SIGN_IN, e))?;
+        if on {
+            key.set_value(REMINDER, &format!("\"{program}\" --check")).map_err(|e| why(SIGN_IN, e))
+        } else {
+            found(key.delete_value(REMINDER), SIGN_IN).map(|_| ())
+        }
     }
 
     /// Splits `HKLM\...` or `HKCU\...`, redirected when in a sandbox.
@@ -446,6 +466,19 @@ mod tests {
         b.key(KEY).unwrap().set_value("Chat", &5u32).unwrap();
         e.undo(&a, s).unwrap();
         assert_eq!(b.key(KEY).unwrap().get_value::<u32, _>("Chat").unwrap(), 5);
+    }
+
+    #[test]
+    fn reminder_can_be_set_and_removed() {
+        let b = Box::new("reminder");
+        assert!(!b.0.reminder().unwrap());
+        b.0.set_reminder(true, "C:\\My Apps\\no-thanks-ai.exe").unwrap();
+        let command: String = b.key(SIGN_IN).unwrap().get_value(REMINDER).unwrap();
+        assert_eq!(command, "\"C:\\My Apps\\no-thanks-ai.exe\" --check");
+        assert!(b.0.reminder().unwrap());
+        b.0.set_reminder(false, "").unwrap();
+        b.0.set_reminder(false, "").unwrap();
+        assert!(!b.0.reminder().unwrap());
     }
 
     #[test]
