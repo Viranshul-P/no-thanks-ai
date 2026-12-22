@@ -2,7 +2,7 @@
 
 use no_thanks_ai::{
     apps::{self, App, Switch},
-    engine::Engine,
+    engine::{Engine, State},
     scan::scan,
 };
 use serde_json::{json, Value};
@@ -22,7 +22,7 @@ struct Data {
 }
 
 impl Data {
-    /// Only switches from the built-in app files can be named.
+    /// Only switches from the built-in app files can be named, also by the administrator process.
     fn pick(&self, ids: &[String]) -> Vec<(&App, &Switch)> {
         self.apps
             .iter()
@@ -49,9 +49,33 @@ fn list(data: tauri::State<Data>) -> Value {
 #[tauri::command(async)]
 fn change(ids: Vec<String>, off: bool, data: tauri::State<Data>) -> Vec<String> {
     let mut problems = vec![];
-    for (a, s) in data.pick(&ids) {
+    let (admin, own): (Vec<_>, Vec<_>) = data.pick(&ids).into_iter().partition(|(_, s)| s.needs_admin());
+    for (a, s) in own {
         if let Err(e) = data.apply(a, s, off) {
             problems.push(format!("{}: {e}", a.name));
+        }
+    }
+    if admin.is_empty() {
+        return problems;
+    }
+    let args: Vec<String> = admin.iter().map(|(a, s)| format!("{}/{}", a.id, s.id)).collect();
+    let me = std::env::current_exe().unwrap_or_default();
+    if let Err(e) =
+        shell("runas", me.as_os_str(), &format!("{} {}", if off { "--off" } else { "--undo" }, args.join(" ")))
+    {
+        problems.push(e);
+        return problems;
+    }
+    // Look at the real settings instead of trusting the other process.
+    for (a, s) in admin {
+        let done = match data.engine.state(a, s) {
+            Ok(State::Off) => off,
+            Ok(State::OffElsewhere) => true,
+            Ok(State::On) => !off,
+            _ => false,
+        };
+        if !done {
+            problems.push(format!("{}: Windows did not accept the change to \"{}\".", a.name, s.name));
         }
     }
     problems
@@ -96,7 +120,17 @@ fn shell(verb: &str, file: &OsStr, args: &str) -> Result<(), String> {
 }
 
 fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
     let data = Data { apps: apps::load(), engine: Engine::default() };
+    match args.first().map(String::as_str) {
+        // Started with administrator rights by `change`.
+        Some(mode @ ("--off" | "--undo")) => {
+            let failed =
+                data.pick(&args[1..]).into_iter().filter(|(a, s)| data.apply(a, s, mode == "--off").is_err()).count();
+            std::process::exit(failed as i32);
+        }
+        _ => {}
+    }
     tauri::Builder::default()
         .manage(data)
         .invoke_handler(tauri::generate_handler![list, change, open_source])
