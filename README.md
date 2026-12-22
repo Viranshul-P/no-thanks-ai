@@ -43,8 +43,7 @@ The file is new and not signed. Choose **More info**, then **Run anyway**. All t
 
 **Is it safe?**
 It only uses the settings each app's maker made for this, and saves your old settings first. It sends nothing anywhere.
-Three switches also delete something, such as pictures saved by Recall. The app warns you first, and the big switch
-leaves them alone.
+A few switches also delete something, such as pictures saved by Recall. The app tells you which ones.
 
 **Why does my browser say "Managed by your organization"?**
 That is this app keeping the AI off. The message goes away when you undo.
