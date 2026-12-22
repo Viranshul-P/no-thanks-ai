@@ -1,20 +1,28 @@
-# Add an app
+# Help out
 
-One app is one file in `apps/`. You can add or fix one in the browser on GitHub, without installing anything.
+Thank you for helping. Most tasks need no programming, only a browser and a GitHub account.
 
-1. Find the maker's own page that says how to turn the AI off. Blog posts and forum answers do not count.
-2. Copy the closest file in `apps/` and name yours after the app, such as `apps/zoom.json`.
-3. Fill it in and open a pull request with only that file in it.
+| I want to | Go to |
+| --- | --- |
+| Add an app | [Steps below](#add-an-app) |
+| Fix an app that changed | [Steps below](#fix-an-app) |
+| Try the app on my PC and say what I saw | [Testing tasks](https://github.com/Viranshul-P/no-thanks-ai/issues?q=is%3Aissue+is%3Aopen+label%3A%22test+on+a+PC%22) |
+| Make the app press a switch for people | [Switches](docs/advanced.md#switches) |
+| Change the program | [The code](docs/advanced.md#the-code) |
 
-Tests check your file and tell you in plain words what to fix.
+## Add an app
 
-Looking for one to start with? Pick a
-[good first issue](https://github.com/Viranshul-P/no-thanks-ai/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
-and comment that you are taking it.
+One app is one small file.
 
-## Steps a person follows
+1. **Pick an app** from the [task list](https://github.com/Viranshul-P/no-thanks-ai/issues?q=is%3Aissue+is%3Aopen+label%3A%22add+an+app%22)
+   and comment "I'll take this one".
+2. **Find the maker's own help page** about turning the AI off. Blog posts and forum answers do not count.
+3. **Press the link in the task.** It opens a file that is already started. Fill it in.
+4. **Press "Commit changes", then "Propose changes", then "Create pull request".** GitHub makes a copy for you if it needs one.
 
-This is enough for most apps. [`apps/google-photos.json`](apps/google-photos.json) is a good one to copy.
+A robot checks your file. If something is wrong, it says what to fix in plain words.
+
+### What a finished file looks like
 
 ```json
 {
@@ -31,60 +39,24 @@ This is enough for most apps. [`apps/google-photos.json`](apps/google-photos.jso
 }
 ```
 
-| Field | What to write |
+| Line | What to write |
 | --- | --- |
 | `name` | The app's name |
-| `about` | Which AI features it has, in one short sentence |
-| `found_by` | How to tell the app is there (see below) |
-| `steps` | What to press, using the exact words on the screen |
-| `limits` | Optional. What stays on, or when this does not work |
-| `source` | The maker's own page |
-| `checked` | The day you compared your file with that page |
+| `about` | Which AI it has, in one short sentence |
+| `found_by` | Leave `["web"]`. It shows the app to everyone |
+| `steps` | What to press, with the exact words on the screen |
+| `limits` | Only if some AI stays on. Say what |
+| `source` | The link to the maker's help page |
+| `checked` | Today's date, as year-month-day |
 
-`found_by` takes one or more of these:
+To put a quote mark inside a line, write `\"` as in the example.
 
-- `"web"` for a website, and `"windows"` for a part of Windows itself. Both are always shown.
-- `"file:%ProgramFiles%\\Maker\\App\\app.exe"` for a program.
-- `"package:Microsoft.Paint"` for a Microsoft Store app. `Get-AppxPackage *paint*` in PowerShell shows the name.
+## Fix an app
 
-## Switches the app can press
+1. Open its file in [`apps/`](apps) and press the pencil.
+2. Compare it with the page in `source`, and fix what is different.
+3. Set `checked` to today and open a pull request.
 
-If the maker documents a policy or a setting, add `switches`. [`apps/notepad.json`](apps/notepad.json) is the
-shortest example.
+## Stuck?
 
-```json
-"switches": [
-  {
-    "id": "ai",
-    "name": "All AI features in Notepad",
-    "set": [{ "registry": "HKLM\\SOFTWARE\\Policies\\WindowsNotepad", "name": "DisableAIFeatures", "value": 1 }]
-  }
-],
-"then": "Close and reopen Notepad."
-```
-
-- `registry` must be a policy path. Tests refuse anything else, so a file can never change other parts of Windows.
-- `file` changes a JSON settings file instead, such as [`apps/vs-code.json`](apps/vs-code.json) does.
-- Add `"not_on_home": true` to a switch if the maker does not list Windows Home.
-- Add `"deletes": "..."` to a switch if turning it off makes the app delete anything. Say what goes, in plain words.
-- Check that the maker lists Windows for that policy. In Chrome and Edge, `chrome://policy` shows an error if not.
-- Never change an `id` later. Undo uses it to find the saved settings.
-
-Try it with `cargo run -- --practice`, which leaves your real settings alone. Then try it for real, and say in the pull
-request what you saw in the app before, after, and after undo.
-
-## Other ways to help
-
-- **Check an old file.** Open its `source`, fix what moved, and set `checked` to today.
-- **Apps still missing:** Zoom, Teams, Outlook, Slack, Notion, Discord, Opera, Cursor, JetBrains IDEs, Canva,
-  Photoshop, Grammarly, Facebook, Instagram, X, Snapchat, Reddit, YouTube, Bing.
-
-## Changing the program
-
-```powershell
-cargo test
-```
-
-`src/apps.rs` reads the app files, `src/engine.rs` changes and restores settings, `src/scan.rs` finds apps, and
-`src/main.rs` opens the window in `ui/`. Tests use a private registry key and temporary files. They never touch real
-settings.
+Ask in the task. No question is too small.
