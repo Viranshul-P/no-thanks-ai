@@ -1,0 +1,14 @@
+{
+  "name": "Google Photos",
+  "about": "Ask Photos and other Gemini features.",
+  "found_by": [
+    "web"
+  ],
+  "steps": [
+    "In the Google Photos app, tap your profile picture, then Photos settings.",
+    "Open Preferences, then Gemini features in Photos.",
+    "Turn off \"Use Gemini in Photos\"."
+  ],
+  "source": "https://support.google.com/photos/answer/15318661?hl=en",
+  "checked": "2026-12-22"
+}
