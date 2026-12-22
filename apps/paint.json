@@ -1,0 +1,22 @@
+{
+  "name": "Paint",
+  "about": "Cocreator, generative fill and Image Creator.",
+  "found_by": [
+    "package:Microsoft.Paint"
+  ],
+  "switches": [
+    {
+      "id": "ai",
+      "name": "AI image tools",
+      "set": [
+        { "registry": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint", "name": "DisableCocreator", "value": 1 },
+        { "registry": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint", "name": "DisableGenerativeFill", "value": 1 },
+        { "registry": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint", "name": "DisableImageCreator", "value": 1 }
+      ]
+    }
+  ],
+  "limits": "The Copilot button stays, with Generative erase and Remove background in it.",
+  "then": "Close and reopen Paint.",
+  "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-windowsai",
+  "checked": "2026-12-22"
+}
