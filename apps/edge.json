@@ -1,0 +1,56 @@
+{
+  "name": "Microsoft Edge",
+  "about": "Copilot suggestions, AI writing, AI themes and AI history search.",
+  "found_by": [
+    "file:%ProgramFiles(x86)%\\Microsoft\\Edge\\Application\\msedge.exe",
+    "file:%ProgramFiles%\\Microsoft\\Edge\\Application\\msedge.exe"
+  ],
+  "switches": [
+    {
+      "id": "copilot",
+      "name": "Copilot in the address bar and new tab page",
+      "set": [
+        { "registry": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "CopilotAddressBarSuggestionsEnabled", "value": 0 },
+        { "registry": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "NewTabPageBingChatEnabled", "value": 0 }
+      ]
+    },
+    {
+      "id": "writing",
+      "name": "AI writing on web pages",
+      "set": [
+        { "registry": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "ComposeInlineEnabled", "value": 0 }
+      ]
+    },
+    {
+      "id": "themes",
+      "name": "AI themes",
+      "set": [
+        { "registry": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "AIGenThemesEnabled", "value": 0 }
+      ]
+    },
+    {
+      "id": "history",
+      "name": "AI history search",
+      "set": [
+        { "registry": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "EdgeHistoryAISearchEnabled", "value": 0 }
+      ]
+    },
+    {
+      "id": "local-model",
+      "name": "AI model stored on your PC",
+      "deletes": "Edge deletes the AI model it downloaded, if there is one. Edge downloads it again after you undo.",
+      "set": [
+        { "registry": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "GenAILocalFoundationalModelSettings", "value": 1 },
+        { "registry": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "BuiltInAIAPIsEnabled", "value": 0 }
+      ]
+    }
+  ],
+  "steps": [
+    "In Edge, open the menu (…), then Copilot and AI.",
+    "Turn off \"Show Copilot button in toolbar\" and \"Allow Copilot to read context clues on the web\"."
+  ],
+  "limits": "Microsoft says these switches do not apply when Edge is signed in with a personal Microsoft account. They may do nothing until you sign out of Edge. Edge will say \"Managed by your organization\" in its menu while these are off. That is this app, and it goes away when you undo.",
+  "then": "Close and reopen Edge.",
+  "source": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/",
+  "checked": "2026-12-22"
+}
