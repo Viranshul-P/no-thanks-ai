@@ -1,0 +1,21 @@
+{
+  "name": "VS Code",
+  "about": "Copilot chat, inline suggestions and agents.",
+  "found_by": [
+    "file:%LOCALAPPDATA%\\Programs\\Microsoft VS Code\\Code.exe",
+    "file:%ProgramFiles%\\Microsoft VS Code\\Code.exe"
+  ],
+  "switches": [
+    {
+      "id": "ai",
+      "name": "All built-in AI features",
+      "set": [
+        { "file": "%APPDATA%\\Code\\User\\settings.json", "name": "chat.disableAIFeatures", "value": true }
+      ]
+    }
+  ],
+  "limits": "AI extensions from other companies stay on. Remove those in VS Code.",
+  "then": "VS Code picks this up right away.",
+  "source": "https://github.com/microsoft/vscode-docs/blob/main/docs/agents/reference/ai-settings.md",
+  "checked": "2026-12-22"
+}
