@@ -7,6 +7,12 @@
   font: 15px/1.5 "Segoe UI Variable Text", "Segoe UI", sans-serif;
   transition: background .6s, color .6s;
 }
+/* Nothing left on: evening. */
+:root.quiet {
+  color-scheme: dark;
+  --wall: #1b3a5c; --plate: #234669; --edge: #3d6186; --ink: #eef4f8; --soft: #b9cbd9;
+  --navy: #eef4f8; --well: #14293d; --rocker: #6d8aa5; --warn: #ffc9ae;
+}
 * { box-sizing: border-box; }
 body { max-width: 740px; margin: 0 auto; padding: 36px 28px 64px; }
 h1, h2, h3 { font-family: var(--label); font-weight: 600; margin: 0; line-height: 1.15; }

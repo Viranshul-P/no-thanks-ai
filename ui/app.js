@@ -82,6 +82,7 @@ function draw({ apps }) {
   $("here").replaceChildren(...auto.map(card));
   $("byhand").hidden = !hand.length;
   $("byhand").lastElementChild.replaceChildren(...hand.map(card));
+  document.documentElement.classList.toggle("quiet", !bulk);
   if (focus) document.querySelector(`[data-id="${focus}"]`)?.focus();
 }
 
