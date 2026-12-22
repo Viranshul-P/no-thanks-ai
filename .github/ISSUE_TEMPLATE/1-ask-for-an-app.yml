@@ -1,0 +1,12 @@
+name: Ask for an app
+description: An app you use is missing
+title: "Add "
+labels: ["add an app"]
+body:
+  - type: input
+    id: app
+    attributes: { label: "Which app?" }
+    validations: { required: true }
+  - type: input
+    id: page
+    attributes: { label: "The maker's help page about turning the AI off", description: "Only if you know it." }

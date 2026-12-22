@@ -1,0 +1,15 @@
+name: Report a problem
+description: AI did not turn off, or something went wrong
+labels: ["bug"]
+body:
+  - type: input
+    id: app
+    attributes: { label: "Which app and switch?" }
+    validations: { required: true }
+  - type: textarea
+    id: happened
+    attributes: { label: "What happened?" }
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes: { label: "Your Windows edition and the app's version", description: "Only if you know them. Windows Home or Pro is enough." }

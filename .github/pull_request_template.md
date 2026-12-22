@@ -1,5 +1,5 @@
-<!-- For an app file, answer these. For anything else, delete them and say what changed and why. -->
+**What does this change?**
 
-- The maker's page I used:
-- What I saw in the app before, after, and after undo (or "not tried"):
-- Windows edition and app version:
+**The maker's help page I used** (for an app file):
+
+**Did you try it in the app?** What did you see? "Not tried" is fine.
