@@ -1,0 +1,13 @@
+{
+  "id": "bing",
+  "name": "Bing",
+  "description": "Turn off AI answers in Bing search.",
+  "steps": [
+    "Open Bing search and sign in if needed.",
+    "Click the menu icon (three lines) in the top right corner.",
+    "Go to Settings > Search settings.",
+    "Find AI-powered answers or Copilot settings and turn it off.",
+    "Save changes."
+  ],
+  "link": "https://support.microsoft.com/en-us/bing"
+}
