@@ -1,0 +1,14 @@
+{
+  "name": "Snapchat",
+  "about": "My AI, a chatbot in Snapchat.",
+  "found_by": ["web"],
+  "steps": [
+    "Swipe right from the Camera screen to go to the Chat screen.",
+    "Press and hold on \"My AI\".",
+    "Tap \"Chat and Notification Settings\".",
+    "Tap \"Clear from Chat Feed\", then confirm."
+  ],
+  "limits": "This only removes My AI from the Chat feed. It does not delete data you have already shared with My AI.",
+  "source": "https://help.snapchat.com/hc/en-gb/articles/13387249333780-How-do-I-unpin-or-remove-My-AI",
+  "checked": "2026-12-31"
+}
