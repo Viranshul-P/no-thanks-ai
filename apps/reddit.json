@@ -1,0 +1,12 @@
+{
+  "name": "Reddit",
+  "about": "AI search summaries from Reddit posts and comments.",
+  "found_by": ["web"],
+  "steps": [
+    "On Reddit, type what you want to find in the search bar.",
+    "Press Enter to see regular results. Skip Ask, which opens an AI summary."
+  ],
+  "limits": "This works one search at a time. Reddit's help page does not list a setting to remove Ask or turn off AI search for the whole account.",
+  "source": "https://support.reddithelp.com/hc/en-us/articles/32026729424916-Reddit-s-AI-search",
+  "checked": "2027-01-01"
+}
