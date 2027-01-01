@@ -1,0 +1,14 @@
+{
+  "name": "Grammarly",
+  "about": "Generative AI writing and chat tools, and use of your text to train AI.",
+  "found_by": ["web"],
+  "steps": [
+    "Open account.grammarly.com/customize/features and turn off the generative AI options.",
+    "To stop training on your text, open account.grammarly.com/security/privacy and turn off \"Data Training\".",
+    "Pro account with one user: use account.grammarly.com/admin/data_settings for \"Data Training\" instead.",
+    "Team admins: on your admin Home page, open Organization, then Feature access. Turn off AI assistant, Strategic suggestions and Paragraph-level rewrites."
+  ],
+  "limits": "The AI that checks spelling, grammar, clarity and tone cannot be turned off separately. The team switches need a Pro, Plus, Business, Enterprise or Education plan and an admin. On Pro accounts with more than one user, only admins can change Data Training.",
+  "source": "https://support.grammarly.com/hc/en-us/articles/26993719119501",
+  "checked": "2027-01-01"
+}
