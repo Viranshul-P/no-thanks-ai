@@ -6,9 +6,11 @@
     "web"
   ],
   "steps": [
-    "There is no off switch. Do not open the Meta AI chat, and do not mention @Meta AI in groups."
+    "Do not open the Meta AI chat, and do not mention @Meta AI in groups.",
+    "On your phone, open WhatsApp Settings, then Chats, then Private Processing, and turn it off. This covers message summaries and writing help, and is off unless you turned it on.",
+    "Group admins: if Meta AI is a member, open the group, tap its name, tap Meta AI in the member list, then Remove from group, and confirm."
   ],
-  "limits": "WhatsApp gives no way to remove Meta AI.",
+  "limits": "WhatsApp calls Meta AI optional, but its help page gives no switch to remove it from the app.",
   "source": "https://faq.whatsapp.com/2257017191175152",
-  "checked": "2026-11-17"
+  "checked": "2027-01-01"
 }
