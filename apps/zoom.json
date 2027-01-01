@@ -1,0 +1,14 @@
+{
+  "name": "Zoom",
+  "about": "Zoom has an AI assistant, Zoom AI (formerly AI Companion), for things like meeting summaries and questions.",
+  "found_by": ["web"],
+  "steps": [
+    "Sign in to the Zoom web portal",
+    "Click Settings, then Zoom AI",
+    "Turn off Show conversational AI",
+    "Under Meeting, turn off Allow users to ask questions in-meeting with AI and Meeting summary with AI",
+    "Turn off any other AI features you do not want (locked ones need an admin)"
+  ],
+  "source": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0057623",
+  "checked": "2027-01-01"
+}
