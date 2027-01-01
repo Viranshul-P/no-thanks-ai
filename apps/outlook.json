@@ -1,0 +1,13 @@
+{
+  "name": "Outlook",
+  "about": "Copilot for writing and summarizing email.",
+  "found_by": ["web"],
+  "steps": [
+    "In Outlook on the web or the new Outlook for Windows, open Settings, then Copilot.",
+    "On Android, iPhone or Mac, open Quick Settings, then Copilot.",
+    "Turn off \"Turn on Copilot\"."
+  ],
+  "limits": "This works only with a personal Microsoft account, not a work or school account. It applies to that account on all your devices. Classic Outlook for Windows does not have this switch.",
+  "source": "https://support.microsoft.com/en-us/privacy/turn-off-copilot-in-microsoft-365-apps",
+  "checked": "2027-01-01"
+}
