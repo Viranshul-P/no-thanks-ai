@@ -1,0 +1,15 @@
+{
+  "name": "Canva",
+  "about": "Canva can generate text, images and designs with tools such as Magic Write and Magic Media.",
+  "found_by": ["web"],
+  "steps": [
+    "To turn off generative AI tools on Free or Pro, select your profile icon and open Settings.",
+    "Under Controls and permissions, select Permissions.",
+    "Turn off \"Enable generative AI features\".",
+    "To stop Canva from using your content for AI training, open https://www.canva.com/settings/privacy-preferences while signed in.",
+    "In Privacy controls, turn off the option that lets AI learn from your content. The separate usage and activity option covers how you use Canva."
+  ],
+  "limits": "The Free and Pro switch is rolling out gradually. Background Remover stays available. On Teams, Business, Enterprise and Education, admins manage AI tools individually. The content training control may be disabled on these plans.",
+  "source": "https://www.canva.com/help/manage-ai-features/",
+  "checked": "2027-01-01"
+}
