@@ -1,0 +1,15 @@
+{
+  "name": "YouTube",
+  "about": "Ask YouTube, and automatic dubbing and translation of videos.",
+  "found_by": ["web"],
+  "steps": [
+    "On a computer: click your profile picture, then Settings, then Playback & Performance. Under Language, click \"add or edit languages\", select your languages and confirm.",
+    "In the phone app: tap your profile picture, then Settings, Languages, Preferred languages. Select your languages and confirm.",
+    "Videos made in those languages now keep their original audio, title and description.",
+    "To change the audio of one dubbed video, open the player's Settings, select Audio track and choose a language.",
+    "Do not press Ask below a video, and do not use Ask YouTube in the search bar."
+  ],
+  "limits": "YouTube's help pages for Ask YouTube give no way to turn it off. We found no help page for turning off AI summaries.",
+  "source": "https://support.google.com/youtube/answer/13339776?hl=en",
+  "checked": "2027-01-01"
+}
