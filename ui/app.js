@@ -114,4 +114,5 @@ $("remind").firstElementChild.onchange = async (e) => {
   await invoke("set_reminder", { on: e.target.checked }).catch((err) => problems([err]));
   draw(await invoke("list"));
 };
+$("star").onclick = () => invoke("open_project").catch((e) => problems([e]));
 invoke("list").then(draw, (e) => problems([String(e)]));

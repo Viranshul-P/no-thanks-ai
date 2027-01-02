@@ -103,6 +103,11 @@ fn open_source(app: String, data: tauri::State<Data>) -> Result<(), String> {
     shell("open", OsStr::new(&app.source), "")
 }
 
+#[tauri::command]
+fn open_project() -> Result<(), String> {
+    shell("open", OsStr::new("https://github.com/Viranshul-P/no-thanks-ai"), "")
+}
+
 /// Starts a program or opens a link. "runas" shows the Windows permission prompt and waits for the result.
 fn shell(verb: &str, file: &OsStr, args: &str) -> Result<(), String> {
     let wide = |s: &OsStr| s.encode_wide().chain([0]).collect::<Vec<u16>>();
@@ -162,7 +167,7 @@ fn main() {
     }
     tauri::Builder::default()
         .manage(data)
-        .invoke_handler(tauri::generate_handler![list, change, set_reminder, open_source])
+        .invoke_handler(tauri::generate_handler![list, change, set_reminder, open_source, open_project])
         .run(tauri::generate_context!())
         .expect("the window could not open");
 }
