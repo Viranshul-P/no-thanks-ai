@@ -3,6 +3,8 @@ description: An app you use is missing
 title: "Add "
 labels: ["add an app"]
 body:
+  - type: markdown
+    attributes: { value: "Like the project? A ⭐ [star](https://github.com/Viranshul-P/no-thanks-ai) helps more people find it. It is optional." }
   - type: input
     id: app
     attributes: { label: "Which app?" }

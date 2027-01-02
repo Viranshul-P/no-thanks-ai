@@ -2,6 +2,8 @@ name: Report a problem
 description: AI did not turn off, or something went wrong
 labels: ["bug"]
 body:
+  - type: markdown
+    attributes: { value: "Like the project? A ⭐ [star](https://github.com/Viranshul-P/no-thanks-ai) helps more people find it. It is optional." }
   - type: input
     id: app
     attributes: { label: "Which app and switch?" }
