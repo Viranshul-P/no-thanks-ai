@@ -1,0 +1,16 @@
+{
+  "name": "JetBrains IDEs",
+  "about": "AI Assistant and Full Line code completion.",
+  "found_by": [
+    "web"
+  ],
+  "steps": [
+    "To disable AI Assistant, click the JetBrains AI widget in the toolbar, hover over \"Disable AI Assistant\", and select \"Disable Permanently via Plugin\" (or \"Disable for This Project\").",
+    "On the plugin pane that opens, select \"Disable\", or open the arrow menu and select \"Uninstall\", then restart the IDE. You can also find the plugin in Settings > Plugins > Installed.",
+    "To turn off AI code completion, open Settings > Editor > General > Code Completion > Inline and uncheck \"Enable inline completion using language models\".",
+    "To disable the local completion plugin as well, open Settings > Plugins > Installed, find \"Full Line Code Completion\", and click \"Disable\"."
+  ],
+  "limits": "This only turns off JetBrains' built-in AI features. Third-party AI plugins stay on until you disable or uninstall them in Settings > Plugins > Installed.",
+  "source": "https://www.jetbrains.com/help/ai-assistant/disable-ai-assistant.html",
+  "checked": "2027-01-01"
+}
