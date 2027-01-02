@@ -1,0 +1,13 @@
+{
+  "name": "Discord",
+  "about": "Discord uses AI to summarize public chats on Discoverable servers and filter background noise in calls with Krisp.",
+  "found_by": ["web"],
+  "steps": [
+    "To keep your new messages out of Channel Summaries, open User Settings > Data & Privacy and turn off \"Use data to improve Discord\".",
+    "To stop new summaries for a Discoverable server you own or administer, open Server Settings > Community > Web Presence on desktop or in a browser. Turn off \"Channel Summaries\".",
+    "To turn off Krisp separately, join a voice channel on desktop, select the Noise Suppression icon and switch off Krisp."
+  ],
+  "limits": "Members have no separate switch for summaries alone. The data setting also affects other features and analytics. Existing summaries may stay online until an admin removes them. Channel Messages has its own switch.",
+  "source": "https://support.discord.com/hc/en-us/articles/44302319454359-Discoverable-Content-on-the-Web",
+  "checked": "2027-01-01"
+}
