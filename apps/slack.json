@@ -1,0 +1,14 @@
+{
+  "name": "Slack",
+  "about": "Slack AI: conversation summaries, huddle notes, search answers, recaps and Slackbot replies.",
+  "found_by": ["web"],
+  "steps": [
+    "From the Slack desktop app, click Admin in the sidebar.",
+    "Select Workspace settings, then click Roles & permissions.",
+    "Click Feature access, then select AI.",
+    "Next to the AI feature you want off, click Edit, choose No one, then click Save."
+  ],
+  "limits": "Only workspace owners and admins can turn AI features off, and only on a paid plan. A member cannot turn them off for themselves.",
+  "source": "https://slack.com/help/articles/28244420881555-Manage-access-to-AI-features-in-Slack",
+  "checked": "2027-01-02"
+}
