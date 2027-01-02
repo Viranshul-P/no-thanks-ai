@@ -1,0 +1,14 @@
+{
+  "name": "Facebook",
+  "about": "AI comment summaries on Facebook Pages.",
+  "found_by": ["web"],
+  "steps": [
+    "If you run a Page, switch to it first",
+    "Open Settings and privacy, then Settings",
+    "Open Audience and visibility, then Posts",
+    "Turn off Allow comment summaries on your posts"
+  ],
+  "limits": "Facebook has no switch to turn Meta AI off. This only stops AI comment summaries on Page posts, and Meta AI stays in search and chat.",
+  "source": "https://www.facebook.com/help/1546353492610426",
+  "checked": "2027-01-02"
+}
