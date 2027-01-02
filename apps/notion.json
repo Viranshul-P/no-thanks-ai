@@ -1,0 +1,14 @@
+{
+  "name": "Notion",
+  "about": "Notion AI, Notion Agent and the AI features inside pages and databases.",
+  "found_by": ["web"],
+  "steps": [
+    "In Notion, open Settings in the sidebar.",
+    "Select Notion AI.",
+    "Open the Controls tab to choose which model providers and models people can use, and who can create agents.",
+    "Open the Credits tab to set credit limits for members, groups and agents."
+  ],
+  "limits": "Only workspace owners on the Business or Enterprise plan get the Notion AI page, and Notion's help does not describe a switch that turns Notion AI off completely. Members only see their own credit usage.",
+  "source": "https://www.notion.com/help/notion-ai-settings-overview",
+  "checked": "2027-01-02"
+}
