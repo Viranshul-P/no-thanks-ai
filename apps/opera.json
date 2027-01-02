@@ -1,0 +1,13 @@
+{
+  "name": "Opera",
+  "about": "Opera AI: a chat panel, and AI prompts when you highlight text on a page.",
+  "found_by": ["web"],
+  "steps": [
+    "In Opera on your computer, open Settings (Alt+P on Windows) and click \"Opera AI\".",
+    "Turn off \"Opera AI\". This is the main switch, so the AI button and the AI prompts go away too.",
+    "On the same page, turn off \"ChatGPT in the sidebar\" and \"Enable Web AI API\" if they are on."
+  ],
+  "limits": "Other AI services in the sidebar, such as Gemini, are separate. To remove them, click the three dots at the bottom of the sidebar. On Android and iPhone, Opera's help pages do not show a way to turn Opera AI off.",
+  "source": "https://blogs.opera.com/news/2025/12/opera-ai-comes-to-opera-one-opera-gx-opera-air/",
+  "checked": "2027-01-02"
+}
