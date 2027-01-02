@@ -8,7 +8,7 @@
     "Click Feature access, then select AI.",
     "Next to the AI feature you want off, click Edit, choose No one, then click Save."
   ],
-  "limits": "Only workspace owners and admins can turn AI features off, and only on a paid plan. A member cannot turn them off for themselves.",
+  "limits": "Only workspace owners and admins can turn AI features off, and only on a paid plan. A member cannot turn them off for themselves. New AI features can turn on later: the primary owner can stop that on the same page, under Future AI feature releases. On Enterprise plans, start from Tools & settings, then Organization settings.",
   "source": "https://slack.com/help/articles/28244420881555-Manage-access-to-AI-features-in-Slack",
   "checked": "2027-01-02"
 }
