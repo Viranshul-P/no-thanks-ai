@@ -6,9 +6,10 @@
     "For AI in the in-app browser: tap a link in the Instagram app, tap Options, then Browser settings",
     "Turn off Enhanced browsing (you also lose link history)",
     "For AI images of you (may not be available to everyone): open your chat with Meta AI, tap AI info, then Imagine yourself",
-    "Turn off Create AI images of yourself with Meta AI, if it is on"
+    "Turn off Create AI images of yourself with Meta AI, if it is on (this also deletes your setup photos)",
+    "If you see it, also turn off See AI images of yourself in Feed"
   ],
   "limits": "No way found to turn off Meta AI completely. It stays in the app, including search and chats.",
-  "source": "https://help.instagram.com/990583469903886/",
-  "checked": "2027-01-01"
+  "source": "https://help.instagram.com/814837257408912/",
+  "checked": "2027-01-02"
 }
