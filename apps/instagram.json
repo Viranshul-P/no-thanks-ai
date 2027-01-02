@@ -3,8 +3,6 @@
   "about": "Meta AI, an assistant built into Instagram.",
   "found_by": ["web"],
   "steps": [
-    "For AI in the in-app browser: tap a link in the Instagram app, tap Options, then Browser settings",
-    "Turn off Enhanced browsing (you also lose link history)",
     "For AI images of you (may not be available to everyone): open your chat with Meta AI, tap AI info, then Imagine yourself",
     "Turn off Create AI images of yourself with Meta AI, if it is on (this also deletes your setup photos)",
     "If you see it, also turn off See AI images of yourself in Feed"
